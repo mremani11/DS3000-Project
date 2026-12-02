@@ -28,13 +28,46 @@ pip install -r requirements.txt
 All executable work lives in one notebook: `DS3000_Project_Group03.ipynb`.
 
 1. Open `DS3000_Project_Group03.ipynb` (Jupyter or VS Code) with the `.venv` kernel.
-2. Restart the kernel, then **Run All**.
+2. Restart the kernel, then **Run All**. No cell needs to be run by hand or out of order.
 
-Split indices are written to `artifacts/splits/`, result tables to `artifacts/results/`, and the Stage 2 finalist checkpoint (`finalist.joblib`, about 3 MB) and its config to `artifacts/models/`. The checkpoint is committed so the finalist can be reloaded without re-running the search. All paths are relative to the repository root.
+The notebook runs top to bottom in this order (the run-order table in Task S3-6 lists each section with its measured time):
+
+| Stage | Sections |
+|---|---|
+| Top | Project summary, controlled protocol, rubric map |
+| Stage 1 | Load, clean and audit; exploratory figures; frozen 60/20/20 split; preprocessing; baselines; Stage 1 test cell; Table 1 |
+| Stage 2 | Tree models; MLP; random forest grid search (36 trials); Table 2; model selection (rule S6); checkpoint |
+| Stage 3 | Decisions F1–F6; single Stage 3 test cell (Table 4); robustness and failure analysis; MLP on test and k-means; HPO evidence; final conclusions; reproducibility |
+| Checks | Smoke tests for Stages 1, 2 and 3 (a few seconds) |
 
 ## Expected runtime
 
-About 1.5 minutes for a full Run All on a laptop (most of it the 36-trial random forest search in Task S2-3), plus the one-time dataset download.
+Measured in the notebook's run-order cell (Task S3-6): **476 s (7.9 min)** for the committed run. On a faster laptop the same Run All took about 2 minutes. The slow steps are the 36-trial random forest grid search (217.0 s), the 1,000-resample test bootstrap (72.4 s), the six seed refits (20.5 s), MLP training (10.9 s) and the ablation refits (9.6 s). Add the one-time dataset download on the first run.
+
+## Using the saved model
+
+`finalist.joblib` is the whole fitted pipeline (preprocessing plus the tuned random forest), so it predicts directly from the 36 cleaned feature columns produced by `load_clean()` in the notebook:
+
+```python
+import joblib
+model = joblib.load("artifacts/models/finalist.joblib")
+predictions = model.predict(X)   # X: DataFrame with the 36 cleaned feature columns -> "Dropout" / "Enrolled" / "Graduate"
+```
+
+## Where the outputs live
+
+All paths are relative to the repository root.
+
+| Path | Contents | Written by |
+|---|---|---|
+| `artifacts/splits/` | Frozen split indices (`idx_train.npy`, `idx_val.npy`, `idx_test.npy`) and `split_meta.json` | Stage 1, Task 3 |
+| `artifacts/results/stage1_*.csv` | Table 1 baseline results | Stage 1, Task 6 |
+| `artifacts/results/stage2_*.csv` | Table 2 comparison, per-class metrics, the 36 grid-search trials | Stage 2 |
+| `artifacts/results/stage3_test_predictions.csv` | Every model's prediction for each of the 885 test students, plus `y_true` | Stage 3 test cell (S3-1) |
+| `artifacts/results/stage3_test_comparison.csv` | Table 4: all nine models on test, with bootstrap intervals | S3-1 |
+| `artifacts/results/stage3_table5_knob_effects.csv`, `stage3_table6_robustness.csv`, `stage3_table7_slices.csv` | Tables 5, 6 and 7 | S3-4, S3-2 |
+| `artifacts/models/finalist.joblib` | The finalist pipeline (about 3 MB), committed so it can be reloaded without re-running the search | Stage 2, Task S2-6 |
+| `artifacts/models/finalist_config.json` | The finalist's settings, validation score, seed and library versions | Stage 2, Task S2-6 |
 
 ## Final commit hash
 
