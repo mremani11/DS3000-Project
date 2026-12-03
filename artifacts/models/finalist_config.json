@@ -30,9 +30,9 @@
     "validation_macro_f1": 0.7486969505481635,
     "validation_enrolled_recall": 0.6037735849056604,
     "versions": {
-        "python": "3.11.9",
+        "python": "3.13.16",
         "scikit_learn": "1.9.1",
         "torch": "2.15.0+cpu"
     },
-    "date": "2026-12-01"
+    "date": "2026-12-02"
 }

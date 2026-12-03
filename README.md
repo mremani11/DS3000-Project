@@ -42,7 +42,7 @@ The notebook runs top to bottom in this order (the run-order table in Task S3-6 
 
 ## Expected runtime
 
-Measured in the notebook's run-order cell (Task S3-6): **476 s (7.9 min)** for the committed run. On a faster laptop the same Run All took about 2 minutes. The slow steps are the 36-trial random forest grid search (217.0 s), the 1,000-resample test bootstrap (72.4 s), the six seed refits (20.5 s), MLP training (10.9 s) and the ablation refits (9.6 s). Add the one-time dataset download on the first run.
+Measured in the notebook's run-order cell (Task S3-6): **151 s (2.5 min)** for the committed run. On a slower group member's laptop the same Run All took 476 s (7.9 min). The slow steps in the committed run are the 36-trial random forest grid search (50.3 s), the 1,000-resample test bootstrap (25.0 s), the six seed refits (7.1 s), MLP training (4.1 s) and the ablation refits (2.9 s). Add the one-time dataset download on the first run.
 
 ## Using the saved model
 
