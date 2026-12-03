@@ -75,6 +75,8 @@ Stage 1 demo notebook commit: 538ff738909f5d7770add7d9f1a75315402fab3c
 
 Stage 2 notebook commit: 142b35839bb060b112e49d5f85e60a25ebabf634
 
+Stage 3 final notebook commit: 975fa8da4ef3a09b8e68c22f5b1ef24256c13ab9
+
 ## Team
 
 Group 03
